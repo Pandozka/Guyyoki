@@ -16,9 +16,9 @@
 #include <Platform/Linux/LinuxPlatformApi.h>
 #endif
 
-class OsirisDirectoryPath {
+class GuyyokiDirectoryPath {
 public:
-    OsirisDirectoryPath() noexcept
+    GuyyokiDirectoryPath() noexcept
     {
 #if IS_WIN64()
         wchar_t* appDataPathRaw = nullptr;
@@ -35,7 +35,7 @@ public:
         constexpr auto kPathSeparatorLength{1};
         constexpr auto kNullTerminatorLength{1};
 
-        pathString = mem::makeUniqueForOverwrite<wchar_t[]>(ntPathPrefix.length() + appDataPath.length() + kPathSeparatorLength + build::kOsirisDirectoryName.length() + kNullTerminatorLength);
+        pathString = mem::makeUniqueForOverwrite<wchar_t[]>(ntPathPrefix.length() + appDataPath.length() + kPathSeparatorLength + build::kGuyyokiDirectoryName.length() + kNullTerminatorLength);
         if (!pathString)
             return;
 
@@ -45,8 +45,8 @@ public:
         std::ranges::copy(appDataPath, pathString.get() + writeIndex);
         writeIndex += appDataPath.length();
         pathString.get()[writeIndex++] = L'\\';
-        std::ranges::copy(build::kOsirisDirectoryName, pathString.get() + writeIndex);
-        writeIndex += build::kOsirisDirectoryName.length();
+        std::ranges::copy(build::kGuyyokiDirectoryName, pathString.get() + writeIndex);
+        writeIndex += build::kGuyyokiDirectoryName.length();
         pathString.get()[writeIndex++] = L'\0';
 #elif IS_LINUX()
         const auto home = LinuxPlatformApi::getenv("HOME");
@@ -56,7 +56,7 @@ public:
         const std::string_view homePath{home};
         constexpr auto kPathSeparatorLength{1};
         constexpr auto kNullTerminatorLength{1};
-        pathString = mem::makeUniqueForOverwrite<char[]>(homePath.length() + kPathSeparatorLength + build::kOsirisDirectoryName.length() + kNullTerminatorLength);
+        pathString = mem::makeUniqueForOverwrite<char[]>(homePath.length() + kPathSeparatorLength + build::kGuyyokiDirectoryName.length() + kNullTerminatorLength);
         if (!pathString)
             return;
 
@@ -64,8 +64,8 @@ public:
         std::ranges::copy(homePath, pathString.get());
         writeIndex += homePath.length();
         pathString.get()[writeIndex++] = '/';
-        std::ranges::copy(build::kOsirisDirectoryName, pathString.get() + writeIndex);
-        writeIndex += build::kOsirisDirectoryName.length();
+        std::ranges::copy(build::kGuyyokiDirectoryName, pathString.get() + writeIndex);
+        writeIndex += build::kGuyyokiDirectoryName.length();
         pathString.get()[writeIndex++] = '\0';
 #endif
     }

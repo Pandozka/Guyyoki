@@ -232,9 +232,9 @@ struct HookContext {
         return PanoramaGUI{*this};
     }
 
-    [[nodiscard]] const auto& osirisDirectoryPath() noexcept
+    [[nodiscard]] const auto& guyyokiDirectoryPath() noexcept
     {
-        return fullGlobalContext.osirisDirectoryPath;
+        return fullGlobalContext.guyyokiDirectoryPath;
     }
 
     [[nodiscard]] auto soundWatcher() noexcept

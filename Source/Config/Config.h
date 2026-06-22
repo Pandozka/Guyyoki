@@ -187,12 +187,12 @@ private:
         assert(state().currentFileOperation == ConfigFileOperation::Save);
         state().currentFileOperation = ConfigFileOperation::None;
 
-        if (!hookContext.osirisDirectoryPath().get() || !state().pathToConfigDirectory || !state().pathToConfigFile || !state().pathToConfigTempFile)
+        if (!hookContext.guyyokiDirectoryPath().get() || !state().pathToConfigDirectory || !state().pathToConfigFile || !state().pathToConfigTempFile)
             return;
 
         const auto numberOfBytesToWrite = state().bufferUsedBytes;
 #if IS_WIN64()
-        WindowsFileSystem::createDirectory(hookContext.osirisDirectoryPath().get());
+        WindowsFileSystem::createDirectory(hookContext.guyyokiDirectoryPath().get());
         WindowsFileSystem::createDirectory(state().pathToConfigDirectory.get());
 
         if (const auto handle = WindowsFileSystem::createFileForOverwrite(state().pathToConfigTempFile.get()); handle != INVALID_HANDLE_VALUE) {
@@ -201,7 +201,7 @@ private:
             WindowsSyscalls::NtClose(handle);
         }
 #elif IS_LINUX()
-        mkdir(hookContext.osirisDirectoryPath().get(), 0777);
+        mkdir(hookContext.guyyokiDirectoryPath().get(), 0777);
         mkdir(state().pathToConfigDirectory.get(), 0777);
 
         if (const auto fd = LinuxPlatformApi::open(state().pathToConfigTempFile.get(), O_CREAT | O_WRONLY, 0666); fd >= 0) {
@@ -214,19 +214,19 @@ private:
 
     void buildConfigDirectoryPath() noexcept
     {
-        if (!hookContext.osirisDirectoryPath().get())
+        if (!hookContext.guyyokiDirectoryPath().get())
             return;
 
-        const std::basic_string_view osirisDirectoryPath{hookContext.osirisDirectoryPath().get(), WIN64_LINUX(utils::wcslen, std::strlen)(hookContext.osirisDirectoryPath().get())};
+        const std::basic_string_view guyyokiDirectoryPath{hookContext.guyyokiDirectoryPath().get(), WIN64_LINUX(utils::wcslen, std::strlen)(hookContext.guyyokiDirectoryPath().get())};
         constexpr auto kPathSeparatorLength{1};
         constexpr auto kNullTerminatorLength{1};
-        const auto length = osirisDirectoryPath.length() + kPathSeparatorLength + build::kConfigDirectoryName.length() + kNullTerminatorLength;
+        const auto length = guyyokiDirectoryPath.length() + kPathSeparatorLength + build::kConfigDirectoryName.length() + kNullTerminatorLength;
         state().pathToConfigDirectory = mem::makeUniqueForOverwrite<platform::PathCharType[]>(length);
         if (!state().pathToConfigDirectory)
             return;
         std::size_t writeIndex{0};
-        std::ranges::copy(osirisDirectoryPath, state().pathToConfigDirectory.get() + writeIndex);
-        writeIndex += osirisDirectoryPath.length();
+        std::ranges::copy(guyyokiDirectoryPath, state().pathToConfigDirectory.get() + writeIndex);
+        writeIndex += guyyokiDirectoryPath.length();
         state().pathToConfigDirectory.get()[writeIndex++] = platform::kPathSeparator;
         std::ranges::copy(build::kConfigDirectoryName, state().pathToConfigDirectory.get() + writeIndex);
         writeIndex += build::kConfigDirectoryName.length();

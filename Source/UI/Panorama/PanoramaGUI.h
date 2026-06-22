@@ -122,12 +122,12 @@ public:
 
         uiEngine().runScript(mainMenu, R"(
 (function () {
-  $('#JsSettings').FindChildInLayoutFile('OsirisMenuTab').SetParent($('#JsMainMenuContent'));
+  $('#JsSettings').FindChildInLayoutFile('GuyyokiMenuTab').SetParent($('#JsMainMenuContent'));
 
-  var openMenuButton = $.CreatePanel('RadioButton', $.GetContextPanel().FindChildTraverse('MainMenuNavBarSettings').GetParent(), 'OsirisOpenMenuButton', {
+  var openMenuButton = $.CreatePanel('RadioButton', $.GetContextPanel().FindChildTraverse('MainMenuNavBarSettings').GetParent(), 'GuyyokiOpenMenuButton', {
     class: "mainmenu-top-navbar__radio-iconbtn",
     group: "NavBar",
-    onactivate: "MainMenu.NavigateToTab('OsirisMenuTab', '');"
+    onactivate: "MainMenu.NavigateToTab('GuyyokiMenuTab', '');"
   });
 
   $.CreatePanel('Image', openMenuButton, '', {
@@ -139,10 +139,10 @@ public:
 })();
 )");
 
-        if (const auto guiButtonPanel = mainMenu.findChildInLayoutFile("OsirisOpenMenuButton"))
+        if (const auto guiButtonPanel = mainMenu.findChildInLayoutFile("GuyyokiOpenMenuButton"))
             state().guiButtonHandle = guiButtonPanel.getHandle();
 
-        if (const auto guiPanel = mainMenu.findChildInLayoutFile("OsirisMenuTab")) {
+        if (const auto guiPanel = mainMenu.findChildInLayoutFile("GuyyokiMenuTab")) {
             state().guiPanelHandle = guiPanel.getHandle();
             state().modelGlowPreviewPlayerLabelHandleTT = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerTTLabel").getHandle();
             state().modelGlowPreviewPlayerLabelHandleCT = guiPanel.findChildInLayoutFile("ModelGlowPreviewPlayerCTLabel").getHandle();
@@ -223,7 +223,7 @@ public:
         uiEngine().deletePanelByHandle(state().guiPanelHandle);
 
         if (auto&& settingsPanel = uiEngine().getPanelFromHandle(state().settingsPanelHandle))
-            uiEngine().runScript(settingsPanel, "delete $.Osiris");
+            uiEngine().runScript(settingsPanel, "delete $.Guyyoki");
     }
 
 private:

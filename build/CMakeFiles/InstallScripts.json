@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/luzovnik/Guyyoki/build/cmake_install.cmake",
+		"/home/luzovnik/Guyyoki/build/Source/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

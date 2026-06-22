@@ -7,7 +7,7 @@
 #include <Config/Config.h>
 #include <Config/ConfigState.h>
 #include <Config/ConfigVariableTypes.h>
-#include <GlobalContext/OsirisDirectoryPath.h>
+#include <GlobalContext/GuyyokiDirectoryPath.h>
 #include <Mocks/MockConfig.h>
 #include <Mocks/MockGui.h>
 #include <Mocks/MockHookContext.h>

@@ -22,7 +22,7 @@ struct MockPlayerPawn;
 struct MockViewToProjectionMatrix;
 struct MockBombPlantAlertPanelFactory;
 
-class OsirisDirectoryPath;
+class GuyyokiDirectoryPath;
 
 struct MockHookContext {
     MOCK_METHOD(MockHud&, hud, ());
@@ -30,7 +30,7 @@ struct MockHookContext {
     MOCK_METHOD(MockPanelFactory&, panelFactory, ());
     MOCK_METHOD(MockConfig&, config, ());
     MOCK_METHOD(ConfigState&, configState, ());
-    MOCK_METHOD(OsirisDirectoryPath&, osirisDirectoryPath, ());
+    MOCK_METHOD(GuyyokiDirectoryPath&, guyyokiDirectoryPath, ());
     MOCK_METHOD(MockGui&, gui, ());
     MOCK_METHOD(FeaturesStates&, featuresStates, ());
     MOCK_METHOD(MockPlayerController&, localPlayerController, ());

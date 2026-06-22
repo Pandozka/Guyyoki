@@ -34,6 +34,6 @@ struct PatternNotFoundLogger {
 
         builder.put('\n');
 
-        SimpleMessageBox{}.showWarning("Osiris", builder.cstring());
+        SimpleMessageBox{}.showWarning("Guyyoki", builder.cstring());
     }
 };

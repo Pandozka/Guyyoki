@@ -35,7 +35,7 @@
 #include <Platform/VmtFinder.h>
 #include <Vmt/VmtLengthCalculator.h>
 
-#include "OsirisDirectoryPath.h"
+#include "GuyyokiDirectoryPath.h"
 
 #include <CS2/Classes/ConVarTypes.h>
 
@@ -52,7 +52,7 @@ struct FullGlobalContext {
     {
     }
 
-    OsirisDirectoryPath osirisDirectoryPath;
+    GuyyokiDirectoryPath guyyokiDirectoryPath;
     ConfigState configState;
     AllMemoryPatternSearchResults patternSearchResults;
     FileNameSymbolTableState fileNameSymbolTableState;

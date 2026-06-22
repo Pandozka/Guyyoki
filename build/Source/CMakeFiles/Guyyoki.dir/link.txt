@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,--no-undefined -z noexecstack -nostdlib -Wl,--dependency-file=CMakeFiles/Guyyoki.dir/link.d -Wl,-soname,libGuyyoki.so -o libGuyyoki.so CMakeFiles/Guyyoki.dir/dllmain.cpp.o  -ldl -lc
